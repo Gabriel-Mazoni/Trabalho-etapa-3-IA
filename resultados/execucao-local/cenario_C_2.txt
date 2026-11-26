@@ -1,0 +1,54 @@
+```c
+#include <stdio.h>
+
+// Função para fazer a ordenação bubble sort em array v de tamanho n
+void bubble_sort(int *v, int n) {
+    int i, j, trocas = 0;
+    
+    // O loop principal da parte externa do algoritmo do bubble sort
+    for (i = 1; i < n; i++) {
+        trocas = 0;
+
+        // Os loops interno que compara adjacentes e troca se estiverem fora de ordem
+        for (j = 0; j < n-i-1; j++) {
+            if (v[j] > v[j+1]) {
+                int temp = v[j];
+                v[j] = v[j+1];
+                v[j+1] = temp;
+                
+                // Incrementando a variável que indica as trocas para sair no loop se não tiver qualquer troca em alguma posição
+                trocas++;
+            }
+        }
+
+        // Verificando se foi necessário fazer outra passada pelo array
+        if (trocas == 0) {
+            break;
+        }
+    }
+}
+
+// Função para testar a ordenação bubble sort e exibir o resultado no console
+void test_bubble_sort() {
+    int v[] = {34, 12, 25, 29, 24, 78};
+    int n = sizeof(v) / sizeof(v[0]);
+    
+    printf("Array antes da ordenação:\n");
+    for (int i = 0; i < n; i++) {
+        printf("%d ", v[i]);
+    }
+    printf("\n");
+    
+    bubble_sort(v, n);
+    
+    printf("Array após a ordenação:\n");
+    for (int i = 0; i < n; i++) {
+        printf("%d ", v[i]);
+    }
+}
+
+// Função para rodar a função principal do test
+void run() {
+    test_bubble_sort();
+}
+```

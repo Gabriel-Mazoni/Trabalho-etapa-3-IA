@@ -1,0 +1,25 @@
+```c
+#include <stdio.h>
+
+void bubble_sort(int *v, int n) {
+    int i, j;
+    for (i = 0; i < n - 1; i++) {
+        int swapped = 0;
+        for (j = 0; j < n - i - 1; j++) {
+            if (v[j] > v[j + 1]) {
+                // Troca os elementos
+                int temp = v[j];
+                v[j] = v[j + 1];
+                v[j + 1] = temp;
+                swapped = 1;
+            }
+        }
+        // Se nenhuma troca foi feita, o array está ordenado
+        if (!swapped) {
+            break;
+        }
+    }
+}
+```
+
+Este código implementa a função `bubble_sort` em C11. A função recebe um ponteiro para um array de inteiros e o tamanho do array como parâmetros. Ela utiliza o algoritmo Bubble Sort para ordenar os elementos do array em ordem crescente, preservando duplicatas. O algoritmo é eficiente e simples, com uma complexidade de tempo O(n^2).

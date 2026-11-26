@@ -1,0 +1,31 @@
+```c
+#include <stdio.h>
+
+// Função para ordenação bubble sort em ordem crescente preservando duplicatas
+void bubble_sort(int *v, int n) {
+    int i, j;
+    for (i = 0; i < n - 1; i++) {
+        // Flag para verificar se há trocas na passada
+        int swapped = 0;
+
+        // Percurso em cada elemento do array, com exceção dos últimos (n-i-1)
+        for (j = 0; j < n - i - 1; j++) {
+            // Se o elemento atual é maior que o próximo, swap-os
+            if (v[j] > v[j + 1]) {
+                // Troca os elementos
+                int temp = v[j];
+                v[j] = v[j + 1];
+                v[j + 1] = temp;
+
+                // Seta o flag para marcar a troca
+                swapped = 1;
+            }
+        }
+
+        // Se nenhum elemento foi swapado na passada, o array já está ordenado
+        if (!swapped) {
+            break;
+        }
+    }
+}
+```

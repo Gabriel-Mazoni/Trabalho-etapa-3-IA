@@ -1,0 +1,45 @@
+Claro! Aqui está um bloco de código C com a função `bubble_sort` que ordena um vetor em ordem crescente em C11:
+
+```c
+#include <stdio.h>
+
+void bubble_sort(int *v, int n) {
+    if (n <= 0 || n == 1) return; // Parar a execução se n = 0 ou n = 1
+
+    for (int i = 0; i < n - 1; i++) { // Passa por todos os elementos do vetor
+        int swapped = 0;
+        for (int j = 0; j < n - i - 1; j++) {
+            if (v[j] > v[j + 1]) { // Verifica se o atual elemento é maior que o próximo
+                int temp = v[j]; // Salva temporariamente o valor do atual elemento
+                v[j] = v[j + 1]; // Troca os valores
+                v[j + 1] = temp; // Troca os valores guardados no início para manter a ordem original de trocas
+                swapped = 1; // Indica que foram efetuadas trocas
+            }
+        }
+        if (!swapped) break; // Se não houver trocas, o vetor está ordenado
+    }
+}
+
+int main() {
+    // Exemplo de uso
+    int v[] = {64, 34, 25, 12, 22, 11, 90};
+    int n = sizeof(v) / sizeof(v[0]);
+
+    bubble_sort(v, n);
+
+    printf("Ordenado: ");
+    for (int i = 0; i < n; i++)
+        printf("%d ", v[i]);
+    printf("\n");
+
+    return 0;
+}
+```
+
+### Explicação do Código:
+
+1. **Verificação Inicial**: A função `bubble_sort` verifica se o tamanho do vetor `v` é menor ou igual a 0 ou equals 1, em que caso ele encerra sem realizar nenhuma ordenação.
+
+2. **Passagem por Nível e Elemento Parcialmente Ordenado**: A função percorre todos os elementos do vetor usando um "passagem pelo nível" de ordem:
+
+   - O for loop externo irá repete para cada elemento parcialmente ordenado. É igual à quantidadde elementos no vetor

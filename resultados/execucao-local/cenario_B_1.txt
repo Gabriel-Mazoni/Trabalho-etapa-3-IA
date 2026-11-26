@@ -1,0 +1,46 @@
+```c
+#include <stdio.h>
+
+void bubble_sort(int *v, int n) {
+    int i, j;
+    for (i = 0; i < n - 1; ++i) {
+        printf("Passagem %d:\n", i + 1);
+        int swapped = 0;
+        // Percorre o array até o penúltimo elemento
+        for (j = 0; j < n - i - 1; ++j) {
+            // Compara adjacentes e faz a troca se necessário
+            if (v[j] > v[j + 1]) {
+                int temp = v[j];
+                v[j] = v[j + 1];
+                v[j + 1] = temp;
+                swapped = 1;
+            }
+        }
+        // Se nenhum elemento foi trocado, o array já está ordenado
+        if (!swapped) {
+            break;
+        }
+    }
+}
+
+// Exemplo de uso:
+int main() {
+    int arr[] = {64, 34, 25, 12, 22, 11, 90};
+    int n = sizeof(arr) / sizeof(arr[0]);
+    
+    bubble_sort(arr, n);
+    
+    printf("Array ordenado:\n");
+    for (int i = 0; i < n; ++i) {
+        printf("%d ", arr[i]);
+    }
+    return 0;
+}
+```
+
+**Explicação do código:**
+1. **bubble_sort Função:** Esta função recebe um ponteiro para o primeiro elemento do array e a quantidade de elementos no array (n). Ela usa o algoritmo Bubble Sort para ordenar os elementos em ordem crescente.
+2. **Interação por Passagem:** O loop externo controla quantas vezes o bubble sort deve ser executado, com cada passada comparando相邻的元素 e trocando se necessário.
+3. **Comparação e Troca:** Se dois adjacentes são de diferentes valores, eles são trocados para manter a ordem crescente.
+4. **Condição de Encerramento:** A condição `if (!swapped)` verifica se há qualquer troca nesta passagem. Se nenhuma troca é feita durante uma passagem, o array está completamente ordenado e o bubble sort pode ser encerrado early.
+5. **Main Function:** Este é
